@@ -7,7 +7,7 @@ use crate::model::blockchain::{Account, Utxo};
 use crate::model::events::WalletDirection;
 use crate::model::kraken_amount::{KrakenAmount, UsdAmount};
 use crate::util::fifo::FIFO;
-use bdk::bitcoin::Network;
+use bdk_wallet::bitcoin::Network;
 use chrono::{DateTime, Utc};
 use gitver::GitverHashes;
 use ron::{de::SpannedError, ser::PrettyConfig};

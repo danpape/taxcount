@@ -1,8 +1,10 @@
 use crate::env::ENV;
-use bdk::bitcoin::bip32::{ChildNumber, Xpub as ExtendedPubKey};
-use bdk::bitcoin::{base58, secp256k1, Network, Script, ScriptBuf};
-use bdk::template::{Bip44Public, Bip49Public, Bip84Public, Bip86Public, DescriptorTemplate as _};
-use bdk::KeychainKind;
+use bdk_wallet::bitcoin::bip32::{ChildNumber, Xpub as ExtendedPubKey};
+use bdk_wallet::bitcoin::{base58, secp256k1, Network, Script, ScriptBuf};
+use bdk_wallet::template::{
+    Bip44Public, Bip49Public, Bip84Public, Bip86Public, DescriptorTemplate as _,
+};
+use bdk_wallet::KeychainKind;
 use miniscript::descriptor::{DescriptorXKey, Wildcard};
 use miniscript::{Descriptor, DescriptorPublicKey, ForEachKey as _};
 use parking_lot::Mutex;
@@ -18,7 +20,7 @@ type ScriptMap = HashMap<ScriptBuf, KeyChainRef>;
 #[derive(Debug, Error)]
 pub enum AddressError {
     #[error("BIP-32 error")]
-    Bip32(#[from] bdk::bitcoin::bip32::Error),
+    Bip32(#[from] bdk_wallet::bitcoin::bip32::Error),
 
     #[error("Miniscript error")]
     Miniscript(#[from] miniscript::Error),
@@ -118,7 +120,7 @@ impl Xpub {
         let data = base58::decode_check(xpub).map_err(|err| AddressError::Bip32(err.into()))?;
         if data.len() != 78 {
             return Err(AddressError::Bip32(
-                bdk::bitcoin::bip32::Error::WrongExtendedKeyLength(data.len()),
+                bdk_wallet::bitcoin::bip32::Error::WrongExtendedKeyLength(data.len()),
             ));
         }
 
@@ -133,7 +135,9 @@ impl Xpub {
 
             _ => {
                 return Err(AddressError::Bip32(
-                    bdk::bitcoin::bip32::Error::UnknownVersion(data[..4].try_into().unwrap()),
+                    bdk_wallet::bitcoin::bip32::Error::UnknownVersion(
+                        data[..4].try_into().unwrap(),
+                    ),
                 ));
             }
         };
@@ -348,7 +352,7 @@ impl AddressCache {
 impl KeyChain {
     /// Create a new address keychain.
     fn new(xpub: Xpub, address_derivation: AddressDerivation, keychain_kind: KeychainKind) -> Self {
-        // Use bdk template to build a miniscript descriptor
+        // Use a bdk_wallet template to build a miniscript descriptor
         let fingerprint = xpub.inner.fingerprint();
         let (descriptor, _, _) = match address_derivation {
             AddressDerivation::Bip44 => {
@@ -414,7 +418,8 @@ impl KeyChain {
     }
 }
 
-// Copied from `bdk::descriptor::into_wallet_descriptor_checked()`
+// Copied from `into_wallet_descriptor_checked()` in bdk 0.29, which
+// bdk_wallet calls `check_wallet_descriptor()`
 fn check_descriptor(descriptor: &Descriptor<DescriptorPublicKey>) -> Result<(), AddressError> {
     // Ensure the keys don't contain any hardened derivation steps or hardened wildcards
     let descriptor_contains_hardened_steps = descriptor.for_any_key(|k| {

@@ -57,7 +57,7 @@ mod tests {
     use super::super::{read_tx_tags, resolve, tests::MockClient, Auditor};
     use super::*;
     use crate::{basis::AssetName, model::kraken_amount::KrakenAmount};
-    use bdk::bitcoin::Network;
+    use bdk_wallet::bitcoin::Network;
     use tracing_test::traced_test;
 
     #[test]

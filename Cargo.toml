@@ -10,7 +10,7 @@ rust-version = "1.93.0"
 
 [dependencies]
 base64 = "0.22"
-bdk = { package = "bdk_wallet", version = "3.2", default-features = false, features = ["std"] }
+bdk_wallet = { version = "3", default-features = false, features = ["std"] }
 chrono = { version = "0.4", default-features = false, features = ["clock", "serde", "std"] }
 csv = "1"
 directories = "6"

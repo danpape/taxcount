@@ -6,7 +6,7 @@ use crate::imports::wallet::{self, electrum, ledgerlive};
 use crate::model::{constants, exchange::Balances, ledgers::parsed::LedgerParsed, WorksheetName};
 use crate::model::{CapGainsWorksheet, ExchangeRates, GainConfig, PrStatement24, State, Stats};
 use crate::util::{fifo::FIFO, year_ext::CheckYearsExt as _};
-use crate::{bdk::bitcoin::Network, cli::Args, env::ENV, gitver_hashes};
+use crate::{bdk_wallet::bitcoin::Network, cli::Args, env::ENV, gitver_hashes};
 use directories::ProjectDirs;
 use onlyargs::CliError;
 use ron::ser::PrettyConfig;
@@ -73,7 +73,7 @@ pub enum Error {
     Address(PathBuf, #[source] csv::Error),
 
     #[error("Electrum network parsing error")]
-    ElectrumNetwork(#[from] bdk::bitcoin::network::ParseNetworkError),
+    ElectrumNetwork(#[from] bdk_wallet::bitcoin::network::ParseNetworkError),
 
     #[error("Esplora client error")]
     EsploraClient(#[from] EsploraClientError),

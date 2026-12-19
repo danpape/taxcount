@@ -1,5 +1,5 @@
 use crate::env::ENV;
-use bdk::bitcoin::{BlockHash, Txid};
+use bdk_wallet::bitcoin::{BlockHash, Txid};
 use esploda::esplora::Transaction;
 use rayon::{ThreadPool, ThreadPoolBuilder};
 use std::{collections::HashMap, sync::Arc};

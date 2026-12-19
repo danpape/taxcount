@@ -1,6 +1,6 @@
 use crate::env::ENV;
 use base64::engine::{general_purpose::URL_SAFE, Engine as _};
-use bdk::bitcoin::{BlockHash, Txid};
+use bdk_wallet::bitcoin::{BlockHash, Txid};
 use esploda::bitcoind::{Bitcoind, Block, Status, Transaction};
 use esploda::http::header::AUTHORIZATION;
 use fett::Fett;

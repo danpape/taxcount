@@ -88,7 +88,7 @@ fn setup() -> (State, ExchangeRates) {
             })]),
             ..Balances::default()
         },
-        ..State::new(bdk::bitcoin::Network::Testnet)
+        ..State::new(bdk_wallet::bitcoin::Network::Testnet)
     };
 
     let exchange_rates_db = ExchangeRates::from_raw(
@@ -261,7 +261,7 @@ fn setup_two_splits() -> (State, ExchangeRates) {
             ]),
             ..Balances::default()
         },
-        ..State::new(bdk::bitcoin::Network::Testnet)
+        ..State::new(bdk_wallet::bitcoin::Network::Testnet)
     };
 
     let exchange_rates_db = ExchangeRates::from_raw(
@@ -671,7 +671,7 @@ fn run(name: &str, rates: ExchangeRates, basis: Vec<BasisRow>) -> (State, Vec<Ev
         .parse(&trades)
         .unwrap();
 
-    let mut state = State::new(bdk::bitcoin::Network::Testnet);
+    let mut state = State::new(bdk_wallet::bitcoin::Network::Testnet);
     let gain_config = GainConfig {
         exchange_rates_db: rates,
         bona_fide_residency: None,

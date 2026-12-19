@@ -3,7 +3,7 @@ use crate::client::{transpose_arc_result, ClientApi, ClientError};
 use crate::imports::address::{AddressCache, Xpub};
 use crate::util::{fifo::FIFO, year_ext::GetYear};
 use crate::{basis::AssetName, model::kraken_amount::KrakenAmount};
-use bdk::bitcoin::{Address, BlockHash, Network, Script, ScriptHash, Txid};
+use bdk_wallet::bitcoin::{Address, BlockHash, Network, Script, ScriptHash, Txid};
 use chrono::{DateTime, Datelike as _, Utc};
 use esploda::esplora::Status;
 use serde::{Deserialize, Serialize};
@@ -42,10 +42,10 @@ pub enum TxoError {
     Time(#[from] chrono::ParseError),
 
     #[error("txid parsing error")]
-    TxId(#[from] bdk::bitcoin::hashes::hex::HexToArrayError),
+    TxId(#[from] bdk_wallet::bitcoin::hashes::hex::HexToArrayError),
 
     #[error("Bitcoin address parsing error")]
-    Address(#[from] bdk::bitcoin::address::ParseError),
+    Address(#[from] bdk_wallet::bitcoin::address::ParseError),
 
     #[error("tx_index parsing error")]
     TxIndex(#[from] std::num::ParseIntError),
@@ -72,7 +72,7 @@ pub enum AuditorError {
     Address(#[from] crate::imports::address::AddressError),
 
     #[error("Unable to parse address")]
-    AddressParse(#[from] bdk::bitcoin::address::ParseError),
+    AddressParse(#[from] bdk_wallet::bitcoin::address::ParseError),
 }
 
 /// A container for wallet CSV rows. Allows transactions from multiple sources to be combined in a
@@ -785,7 +785,7 @@ pub fn read_addresses(path: impl AsRef<Path>) -> Result<Vec<String>, csv::Error>
 pub(crate) mod tests {
     use super::*;
     use crate::client::{BlockResult, TxResult};
-    use bdk::bitcoin::{BlockHash, ScriptBuf};
+    use bdk_wallet::bitcoin::{BlockHash, ScriptBuf};
     use esploda::esplora::Transaction;
     use std::sync::Arc;
     use tracing_test::traced_test;

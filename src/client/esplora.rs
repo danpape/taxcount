@@ -1,5 +1,5 @@
 use super::{BlockResult, ClientError, TxResult};
-use bdk::bitcoin::{BlockHash, Txid};
+use bdk_wallet::bitcoin::{BlockHash, Txid};
 use esploda::esplora::{Esplora, Transaction};
 use fett::Fett;
 use rayon::{prelude::*, ThreadPool};

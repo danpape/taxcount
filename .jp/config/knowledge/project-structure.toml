@@ -76,7 +76,7 @@ position = 930
 title = "Project Structure: dependencies"
 items = [
     '''
-    Runtime deps: bdk, miniscript, esploda, fett, gitver, chrono, csv,
+    Runtime deps: bdk_wallet, miniscript, esploda, fett, gitver, chrono, csv,
     ron, serde, serde_json, rust_decimal, onlyargs, onlyargs_derive,
     thiserror, error-iter, tracing, tracing-subscriber, ureq, rayon,
     parking_lot, directories, is-terminal, base64, and log (optional,
@@ -150,7 +150,7 @@ title = "Project Structure: the library"
 items = [
     '''
     src/lib.rs is the only module tree.  It declares basis, client,
-    errors, imports, model, and util as pub mod, re-exports bdk, and
+    errors, imports, model, and util as pub mod, re-exports bdk_wallet, and
     defines gitver_hashes with include!() of OUT_DIR/gitver_hashes.rs
     from build.rs.  src/main.rs uses the library through taxcount::
     paths and declares no modules.
@@ -303,7 +303,7 @@ items = [
     '''
     Library documentation is in target/doc/ and target/doc/src/.
     Generate it with `cargo doc-all`.  Before you use a dependency,
-    read its crate docs there (in particular thiserror, onlyargs, bdk,
+    read its crate docs there (in particular thiserror, onlyargs, bdk_wallet,
     rust_decimal, and arbtest).
     ''',
     '''

@@ -1,5 +1,5 @@
 use super::{Auditor, WalletCsvRow, WalletError};
-use bdk::bitcoin::{Address, Network};
+use bdk_wallet::bitcoin::{Address, Network};
 use serde::Deserialize;
 use std::path::Path;
 use thiserror::Error;
@@ -16,7 +16,7 @@ pub enum ElectrumError {
     Auditor(#[from] super::AuditorError),
 
     #[error("Bitcoin address parsing error")]
-    Address(#[from] bdk::bitcoin::address::ParseError),
+    Address(#[from] bdk_wallet::bitcoin::address::ParseError),
 
     #[error("CSV parsing error")]
     Csv(#[from] csv::Error),

@@ -1,7 +1,7 @@
 #![forbid(unsafe_code)]
 #![allow(rustdoc::private_intra_doc_links)]
 
-pub use bdk;
+pub use bdk_wallet;
 
 pub mod basis;
 pub mod cli;
